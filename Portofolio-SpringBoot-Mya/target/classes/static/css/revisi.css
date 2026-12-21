@@ -1,0 +1,210 @@
+/* REVISI: Tampilan Per-Halaman (SPA) & Halaman Organisasi */
+/* Mempertahankan warna & tema asli dari style.css */
+
+/* Sembunyikan semua section, tampilkan hanya yang aktif */
+main > .section {
+    display: none;
+}
+
+main > .section.active-page {
+    display: block;
+    animation: fadeInPage .35s ease;
+}
+
+main > .hero.section.active-page {
+    display: grid;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar nav a.active-nav {
+    color: var(--blue);
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(53, 197, 255, .45);
+}
+
+/* Penanda klik pada kartu project */
+.project-detail-hint {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: var(--blue);
+    opacity: .9;
+    transition: .3s;
+}
+
+.project-card:hover .project-detail-hint {
+    color: var(--pink);
+    transform: translateX(4px);
+}
+
+/* ORGANISASI, UKM & MAGANG */
+.org-category-title {
+    max-width: 1120px;
+    margin: 0 auto 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.org-grid {
+    max-width: 1120px;
+    margin: 0 auto 42px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.org-grid-two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.org-card {
+    padding: 26px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: .35s;
+}
+
+.org-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--pink);
+    box-shadow: 0 15px 45px rgba(111, 70, 205, .2);
+}
+
+.org-card.org-featured {
+    grid-column: 1 / -1;
+    border-color: rgba(243, 106, 184, .45);
+}
+
+.org-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.org-period {
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    background: rgba(53, 197, 255, .14);
+    border: 1px solid rgba(53, 197, 255, .45);
+    color: var(--blue);
+}
+
+.org-period.current {
+    background: linear-gradient(100deg, rgba(155, 92, 255, .28), rgba(243, 106, 184, .28));
+    border-color: rgba(243, 106, 184, .55);
+    color: var(--pink);
+}
+
+.org-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.org-place {
+    color: var(--blue);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.org-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Proker HIMA */
+.proker-section-title {
+    margin-top: 22px;
+    margin-bottom: 14px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(93, 177, 255, .22);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    color: var(--pink);
+}
+
+.proker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.proker-item {
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(8, 8, 23, .55);
+    border: 1px solid rgba(155, 92, 255, .3);
+}
+
+.proker-item h4 {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.proker-item p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.proker-photo-slot {
+    border: 1.5px dashed rgba(53, 197, 255, .45);
+    border-radius: 12px;
+    padding: 22px 14px;
+    text-align: center;
+    background: rgba(20, 19, 43, .55);
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+
+.proker-photo-slot span {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+    color: var(--pink);
+}
+
+@media (max-width: 1024px) {
+    .org-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .org-grid,
+    .org-grid-two,
+    .proker-grid {
+        grid-template-columns: 1fr;
+    }
+}

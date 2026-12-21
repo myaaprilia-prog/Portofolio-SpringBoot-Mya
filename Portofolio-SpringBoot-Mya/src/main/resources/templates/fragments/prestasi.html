@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- PRESTASI / ACHIEVEMENTS -->
+<section class="achievements section" id="prestasi" th:fragment="prestasiSection">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 05 — PENGHARGAAN &amp; PIAGAM</span>
+        <h2>PRESTASI <span class="gradient-text">SAYA</span></h2>
+        <p>Piagam penghargaan dan pencapaian akademik yang telah diraih.</p>
+    </div>
+
+    <div class="achievement-grid">
+
+        <!-- Prestasi 1 -->
+        <article class="achievement-card glass reveal">
+            <div class="achievement-header">
+                <span class="achievement-number">PRESTASI / 01</span>
+                <span class="achievement-badge">★ OKT 2024</span>
+            </div>
+
+            <div class="achievement-image-wrap"
+                 onclick="openAchievementModal('/images/prestasi-1.jpg', 'Juara Umum Prodi Akuntansi — SMKS Tunas Harapan Rimbo Bujang (30 Oktober 2024)')">
+                <img th:src="@{/images/prestasi-1.jpg}"
+                     alt="Piagam Penghargaan Juara Umum Prodi Akuntansi Oktober 2024">
+                <span class="achievement-zoom-hint">LIHAT ↗</span>
+            </div>
+
+            <div class="achievement-body">
+                <h3>Juara Umum Prodi Akuntansi</h3>
+                <p>
+                    Piagam penghargaan atas prestasi sebagai Juara Umum Program Studi Akuntansi
+                    di SMKS Tunas Harapan Rimbo Bujang.
+                </p>
+            </div>
+
+            <div class="achievement-meta">
+                <span>✦ 30 Oktober 2024</span>
+                <span class="achievement-nomor">No. 422/973/SMK-TH/X/2024</span>
+            </div>
+        </article>
+
+        <!-- Prestasi 2 -->
+        <article class="achievement-card glass reveal">
+            <div class="achievement-header">
+                <span class="achievement-number">PRESTASI / 02</span>
+                <span class="achievement-badge">★ DES 2024</span>
+            </div>
+
+            <div class="achievement-image-wrap"
+                 onclick="openAchievementModal('/images/prestasi-2.jpg', 'Juara Umum Prodi Akuntansi — SMKS Tunas Harapan Rimbo Bujang (19 Desember 2024)')">
+                <img th:src="@{/images/prestasi-2.jpg}"
+                     alt="Piagam Penghargaan Juara Umum Prodi Akuntansi Desember 2024">
+                <span class="achievement-zoom-hint">LIHAT ↗</span>
+            </div>
+
+            <div class="achievement-body">
+                <h3>Juara Umum Prodi Akuntansi</h3>
+                <p>
+                    Piagam penghargaan atas konsistensi meraih predikat Juara Umum Program Studi Akuntansi
+                    di SMKS Tunas Harapan Rimbo Bujang.
+                </p>
+            </div>
+
+            <div class="achievement-meta">
+                <span>✦ 19 Desember 2024</span>
+                <span class="achievement-nomor">No. 422/989/SMK-TH/XII/2024</span>
+            </div>
+        </article>
+
+        <!-- Prestasi 3 -->
+        <article class="achievement-card glass reveal">
+            <div class="achievement-header">
+                <span class="achievement-number">PRESTASI / 03</span>
+                <span class="achievement-badge">★ MEI 2025</span>
+            </div>
+
+            <div class="achievement-image-wrap"
+                 onclick="openAchievementModal('/images/prestasi-3.jpg', 'Siswa Berprestasi Prodi Akuntansi &amp; Perbankan — SMKS Tunas Harapan Rimbo Bujang (03 Mei 2025)')">
+                <img th:src="@{/images/prestasi-3.jpg}"
+                     alt="Piagam Penghargaan Siswa Berprestasi Prodi Akuntansi dan Perbankan Mei 2025">
+                <span class="achievement-zoom-hint">LIHAT ↗</span>
+            </div>
+
+            <div class="achievement-body">
+                <h3>Siswa Berprestasi Prodi Akuntansi &amp; Perbankan</h3>
+                <p>
+                    Piagam penghargaan Siswa Berprestasi pada Program Studi Akuntansi dan Perbankan
+                    di SMKS Tunas Harapan Rimbo Bujang.
+                </p>
+            </div>
+
+            <div class="achievement-meta">
+                <span>✦ 03 Mei 2025</span>
+                <span class="achievement-nomor">No. 422/009/SMK-TH/V/2025</span>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- Modal Preview Piagam -->
+    <div id="achievementModal" class="achievement-modal" onclick="closeAchievementModal(event)">
+        <div class="achievement-modal-content glass" onclick="event.stopPropagation()">
+            <button type="button" class="achievement-modal-close" onclick="closeAchievementModal()" aria-label="Tutup">&times;</button>
+            <img id="achievementModalImg" src="" alt="Preview Piagam">
+            <p id="achievementModalCaption" class="achievement-modal-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        function openAchievementModal(src, caption) {
+            document.getElementById('achievementModalImg').src = src;
+            document.getElementById('achievementModalCaption').textContent = caption;
+            document.getElementById('achievementModal').classList.add('open');
+        }
+        function closeAchievementModal() {
+            document.getElementById('achievementModal').classList.remove('open');
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAchievementModal();
+        });
+    </script>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ORGANISASI, UKM & PENGALAMAN MAGANG -->
+<section class="organisasi section" id="organisasi" th:fragment="organisasiSection">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 06 — ORGANISASI &amp; PENGALAMAN</span>
+        <h2>PENGALAMAN <span class="gradient-text">ORGANISASI</span></h2>
+        <p>Keterlibatan aktif dalam organisasi, kegiatan mahasiswa, dan pengalaman magang.</p>
+    </div>
+
+    <!-- 1. Pengalaman Organisasi -->
+    <div class="org-category-title reveal">
+        <span>🧩</span> PENGALAMAN ORGANISASI
+    </div>
+
+    <div class="org-grid">
+
+        <!-- HIMA TRPL (Saat Ini) + Proker (klik untuk buka/tutup) -->
+        <article class="org-card glass reveal org-featured"
+                 style="cursor: pointer;"
+                 onclick="toggleHimaProker()">
+            <div class="org-header">
+                <span class="org-period current">★ SAAT INI · KULIAH</span>
+                <span class="achievement-number">ORGANISASI / 01</span>
+            </div>
+
+            <h3>Anggota HIMA TRPL — Divisi PSDM</h3>
+            <div class="org-place">Himpunan Mahasiswa Teknologi Rekayasa Perangkat Lunak · Politeknik Kelapa Sawit Citra Widya Edukasi</div>
+            <p class="org-desc">
+                Aktif sebagai anggota Himpunan Mahasiswa Program Studi Teknologi Rekayasa Perangkat Lunak (HIMA TRPL)
+                pada Divisi Pengembangan Sumber Daya Mahasiswa (PSDM), berperan dalam mendukung kegiatan pengembangan
+                potensi, kedisiplinan, serta kebersamaan mahasiswa.
+            </p>
+
+            <div id="himaProkerToggle" class="project-detail-hint" style="margin-top: 16px;">
+                Lihat Program Kerja (NETTAS &amp; Matrikulasi) ▾
+            </div>
+
+            <div id="himaProkerPanel" style="display: none;">
+                <div class="proker-section-title">✦ PROGRAM KERJA (PROKER) YANG TELAH DIJALANKAN</div>
+
+                <div class="proker-grid">
+                    <div class="proker-item">
+                        <h4>1. NETTAS</h4>
+                        <p style="margin-bottom: 0;">
+                            Program kerja HIMA TRPL Divisi PSDM yang telah dilaksanakan untuk mempererat
+                            kebersamaan dan pengembangan mahasiswa baru maupun anggota himpunan.
+                        </p>
+                    </div>
+
+                    <div class="proker-item">
+                        <h4>2. Matrikulasi</h4>
+                        <p style="margin-bottom: 0;">
+                            Program kerja HIMA TRPL Divisi PSDM sebagai kegiatan pengenalan dan pembekalan
+                            awal bagi mahasiswa baru agar siap mengikuti perkuliahan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <script>
+            function toggleHimaProker() {
+                const panel = document.getElementById('himaProkerPanel');
+                const toggle = document.getElementById('himaProkerToggle');
+                const isOpen = panel.style.display === 'block';
+                panel.style.display = isOpen ? 'none' : 'block';
+                toggle.textContent = isOpen
+                    ? 'Lihat Program Kerja (NETTAS & Matrikulasi) ▾'
+                    : 'Tutup Program Kerja ▴';
+            }
+        </script>
+
+        <!-- OSIS -->
+        <article class="org-card glass reveal">
+            <div class="org-header">
+                <span class="org-period">MASA SMK</span>
+                <span class="achievement-number">ORGANISASI / 02</span>
+            </div>
+
+            <h3>Anggota OSIS (Divisi Keagamaan)</h3>
+            <div class="org-place">SMKS Tunas Harapan Rimbo Bujang</div>
+            <p class="org-desc">
+                Berperan dalam kepengurusan OSIS pada Divisi Keagamaan selama masa sekolah menengah kejuruan,
+                membantu pelaksanaan kegiatan kerohanian dan pembinaan karakter siswa.
+            </p>
+        </article>
+
+        <!-- Pramuka -->
+        <article class="org-card glass reveal">
+            <div class="org-header">
+                <span class="org-period">MASA SMK</span>
+                <span class="achievement-number">ORGANISASI / 03</span>
+            </div>
+
+            <h3>Anggota Pramuka</h3>
+            <div class="org-place">SMKS Tunas Harapan Rimbo Bujang</div>
+            <p class="org-desc">
+                Mengikuti kegiatan kepramukaan di tingkat SMK untuk melatih kemandirian,
+                kepemimpinan, kerja sama tim, dan tanggung jawab.
+            </p>
+        </article>
+
+    </div>
+
+    <!-- 2. Kegiatan Mahasiswa / UKM & Magang -->
+    <div class="org-category-title reveal">
+        <span>🏸</span> KEGIATAN MAHASISWA (UKM) &amp; PENGALAMAN MAGANG
+    </div>
+
+    <div class="org-grid org-grid-two">
+
+        <!-- UKM Badminton -->
+        <article class="org-card glass reveal">
+            <div class="org-header">
+                <span class="org-period current">★ SAAT INI · UKM</span>
+                <span class="achievement-number">KEGIATAN / 01</span>
+            </div>
+
+            <h3>Anggota UKM Badminton</h3>
+            <div class="org-place">Politeknik Kelapa Sawit Citra Widya Edukasi</div>
+            <p class="org-desc">
+                Aktif berpartisipasi dalam Unit Kegiatan Mahasiswa (UKM) Badminton sebagai wadah
+                menjaga kebugaran, sportivitas, serta menjalin relasi antarmahasiswa.
+            </p>
+        </article>
+
+        <!-- Magang FIF -->
+        <article class="org-card glass reveal">
+            <div class="org-header">
+                <span class="org-period">💼 MASA SMK · MAGANG</span>
+                <span class="achievement-number">MAGANG / 01</span>
+            </div>
+
+            <h3>Magang di Federal International Finance (FIF)</h3>
+            <div class="org-place">Federal International Finance (FIFGROUP)</div>
+            <p class="org-desc">
+                Melaksanakan praktik kerja lapangan / magang saat SMK di Federal International Finance (FIF),
+                mempelajari administrasi perkantoran, pencatatan dokumen, dan alur kerja industri keuangan.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+</body>
+</html>

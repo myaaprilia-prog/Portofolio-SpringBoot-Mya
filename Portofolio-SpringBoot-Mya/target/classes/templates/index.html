@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mya Aprilia | Portofolio Pribadi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+    <link rel="stylesheet" th:href="@{/css/prestasi.css}">
+    <link rel="stylesheet" th:href="@{/css/revisi.css}">
+
+    <style>
+        /* Profile initial */
+        .profile-initial {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(130px, 20vw, 230px);
+            font-weight: 800;
+            color: transparent;
+            background: linear-gradient(135deg, #40caff, #a56bff, #ff70c5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            position: relative;
+        }
+
+        .profile-initial span {
+            font-size: 35px;
+            color: #ff70c5;
+            position: absolute;
+            top: 20%;
+            right: 20%;
+        }
+
+        /* Skill filter */
+        .skill-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .filter-button {
+            padding: 11px 24px;
+            border: 1px solid rgba(100, 190, 255, .4);
+            border-radius: 30px;
+            background: rgba(20, 25, 55, .7);
+            color: #d9d9ed;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: .3s;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: linear-gradient(100deg, #7655ff, #d65ebd);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(150, 90, 255, .35);
+        }
+
+        .hidden-skill {
+            display: none !important;
+        }
+
+        .skill-level {
+            color: #63cfff;
+            font-size: 12px;
+        }
+
+        .skill-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #b9b6d5;
+        }
+
+        .skill-note span {
+            color: #ff70c5;
+        }
+
+        /* Education timeline handled in style.css */
+
+        /* Background movement */
+        .orb {
+            animation: floatingOrb 9s ease-in-out infinite alternate;
+        }
+
+        .orb-two {
+            animation-delay: 2s;
+        }
+
+        .orb-three {
+            animation-delay: 4s;
+        }
+
+        @keyframes floatingOrb {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                transform: translate3d(35px, -30px, 0);
+            }
+        }
+
+        .spark {
+            animation: sparkle 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from {
+                opacity: .35;
+                transform: scale(.8) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2) rotate(25deg);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .profile-initial {
+                min-height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
+
+<header class="navbar">
+    <a href="#home" class="logo">MYA<span>✦</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#prestasi">Achievements</a>
+        <a href="#organisasi">Organization</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-button">Let's Talk ↗</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero section" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="status">
+            <span class="pulse"></span>
+            SELAMAT DATANG DI RUANG DIGITAL SAYA
+        </div>
+
+        <p class="intro">PERKENALKAN, SAYA</p>
+
+        <h1>
+            MYA APRILIA<br>
+            <span class="gradient-text">MELANI PUTRI</span>
+        </h1>
+
+        <h2>
+            Seorang
+            <span class="typing">Mahasiswa Rekayasa Perangkat Lunak</span>
+        </h2>
+
+        <p class="hero-description"
+           th:text="${profile.deskripsi}">
+            Menjelajahi teknologi, kreativitas, dan inovasi.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-button">Lihat Karya Saya ↗</a>
+            <a href="#about" class="secondary-button">Kenali Lebih Lanjut</a>
+        </div>
+
+        <div class="social-text">
+            <span>PEMIKIR KREATIF</span>
+            <span>✦</span>
+            <span>CALON PENGEMBANG</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual reveal">
+
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="circle circle-three"></div>
+
+        <div class="profile-frame"
+             style="cursor: pointer;"
+             onclick="openAchievementModal('/images/profile-photo.jpg', 'Mya Aprilia Melani Putri')"
+             title="Klik untuk memperbesar foto">
+            <img th:src="@{/images/profile-photo.jpg}"
+                 alt="Mya Aprilia Melani Putri"
+                 class="my-photo">
+            <div class="profile-overlay">IDENTITAS DIGITAL SAYA</div>
+        </div>
+
+        <div class="floating-card card-top">
+            <span>✦</span> KREATIF
+        </div>
+
+        <div class="floating-card card-bottom">
+            <span>⌘</span> PENGEMBANG
+        </div>
+
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✧</div>
+        <div class="spark spark-three">✦</div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT ME -->
+<section class="about section" id="about">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 01 — KENALI SAYA</span>
+        <h2>TENTANG <span class="gradient-text">SAYA</span></h2>
+        <p>Perkenalan singkat tentang diri saya.</p>
+    </div>
+
+    <div class="about-card glass reveal">
+
+        <div class="about-icon">✧</div>
+
+        <div>
+            <h3>Halo, saya Mya! <span>♡</span></h3>
+
+            <p>
+                Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak
+                di Politeknik Kelapa Sawit Citra Widya Edukasi. Saya memiliki
+                minat dalam bidang teknologi, terutama pengembangan perangkat lunak,
+                desain antarmuka (UI/UX), dan pengembangan aplikasi.
+            </p>
+
+            <p>
+                Berawal dari latar belakang Akuntansi dan Keuangan,
+                saya terus belajar dan beradaptasi dengan dunia teknologi.
+                Saya senang mencoba hal baru, mengembangkan kreativitas,
+                serta meningkatkan kemampuan melalui proyek, perkuliahan,
+                dan kegiatan organisasi.
+            </p>
+
+            <div class="info-grid">
+
+                <div>
+                    <small>NAMA LENGKAP</small>
+                    <strong th:text="${profile.nama}">Mya Aprilia Melani Putri</strong>
+                </div>
+
+                <div>
+                    <small>NIM</small>
+                    <strong th:text="${profile.nim}">202515039</strong>
+                </div>
+
+                <div>
+                    <small>PROGRAM STUDI</small>
+                    <strong th:text="${profile.programStudi}">TRPL</strong>
+                </div>
+
+                <div>
+                    <small>MINAT</small>
+                    <strong>Pengembangan Perangkat Lunak</strong>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- EDUCATION -->
+<section class="education section" id="education">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 02 — RIWAYAT PENDIDIKAN</span>
+        <h2>PENDIDIKAN <span class="gradient-text">SAYA</span></h2>
+        <p>Setiap langkah adalah bagian dari perjalanan belajar saya.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>SEKOLAH DASAR · KELAS 1–3</small>
+            <h3>SDN UPT Hiyang Bana SP1</h3>
+            <p>Menempuh pendidikan sekolah dasar dari kelas 1 hingga kelas 3.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>SEKOLAH DASAR · KELAS 4</small>
+            <h3>MI Islamiyah Keputon</h3>
+            <p>Melanjutkan pendidikan dasar pada kelas 4.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>SEKOLAH DASAR · KELAS 5–6</small>
+            <h3>SD Islam Miftahul Huda</h3>
+            <p>Menyelesaikan pendidikan sekolah dasar dari kelas 5 hingga kelas 6.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>SEKOLAH MENENGAH PERTAMA</small>
+            <h3>MTs Assaid Blado</h3>
+            <p>Melanjutkan pendidikan pada jenjang sekolah menengah pertama.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>SEKOLAH MENENGAH KEJURUAN</small>
+            <h3>SMKS Tunas Harapan Rimbo Bujang</h3>
+            <p>Jurusan Akuntansi dan Keuangan Lembaga.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>PERGURUAN TINGGI · SAAT INI</small>
+            <h3>Politeknik Kelapa Sawit Citra Widya Edukasi</h3>
+            <p>
+                Diploma IV — Teknologi Rekayasa Perangkat Lunak (TRPL).
+                Saat ini sedang mempelajari pengembangan perangkat lunak dan teknologi informasi.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section class="skills section" id="skills">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 03 — KEMAMPUAN SAYA</span>
+        <h2>KEAHLIAN &amp; <span class="gradient-text">BAKAT</span></h2>
+        <p>Pengetahuan teknis dan kemampuan pribadi yang terus saya kembangkan.</p>
+    </div>
+
+    <div class="skill-filters reveal">
+        <button type="button" class="filter-button active" data-filter="all">
+            Semua Keahlian
+        </button>
+
+        <button type="button" class="filter-button" data-filter="Menengah">
+            Menengah
+        </button>
+
+        <button type="button" class="filter-button" data-filter="Dasar">
+            Dasar
+        </button>
+
+        <button type="button" class="filter-button" data-filter="Bakat">
+            Bakat
+        </button>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card glass reveal"
+             th:each="skill : ${skills}"
+             th:attr="data-level=${skill.tingkat}">
+
+            <div class="skill-top">
+                <h3 th:text="${skill.nama}">Skill Name</h3>
+                <span class="skill-level" th:text="${skill.tingkat}">Dasar</span>
+            </div>
+
+            <div class="skill-track">
+                <div class="skill-progress"
+                     th:style="${skill.tingkat == 'Menengah'} ? 'width:70%' : (${skill.tingkat == 'Bakat'} ? 'width:80%' : 'width:40%')">
+                </div>
+            </div>
+
+            <small>TERUS BELAJAR ✦</small>
+        </div>
+
+    </div>
+
+    <p class="skill-note">
+        <span>✦</span> Selalu belajar, selalu berkembang.
+    </p>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section class="projects section" id="projects">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 04 — KARYA SAYA</span>
+        <h2>PROYEK <span class="gradient-text">SAYA</span></h2>
+        <p>Kumpulan proyek dari perjalanan belajar saya.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <article class="project-card glass reveal"
+                 th:each="project : ${projects}"
+                 th:classappend="${project.id == 2} ? ' project-featured' : ''"
+                 style="cursor: pointer;"
+                 th:attr="data-id=${project.id},data-title=${project.judul},data-desc=${project.deskripsi},data-tech=${project.teknologi},data-featured=${project.id == 2}"
+                 onclick="openProjectModal(this)">
+
+            <div class="project-header">
+                <span class="project-badge" th:if="${project.id == 2}">★ PROYEK UTAMA</span>
+                <div class="project-number">
+                    PROYEK / <span th:text="${project.id}">01</span>
+                </div>
+            </div>
+
+            <div class="project-symbol" th:text="${project.id == 2} ? '✦' : '⌘'">⌘</div>
+
+            <div class="project-body">
+                <h3 th:text="${project.judul}">Project Name</h3>
+
+                <p th:text="${project.deskripsi}">Project description</p>
+            </div>
+
+            <div class="project-tech">
+                ✦ <span th:text="${project.teknologi}">Technology</span>
+            </div>
+
+            <span class="project-detail-hint">Lihat Penjelasan Proyek ↗</span>
+
+        </article>
+
+    </div>
+
+    <!-- Modal Penjelasan Singkat Proyek -->
+    <div id="projectModal" class="achievement-modal" onclick="closeProjectModal()">
+        <div class="achievement-modal-content glass" style="max-width: 620px; text-align: left; padding: 32px;" onclick="event.stopPropagation()">
+            <button type="button" class="achievement-modal-close" onclick="closeProjectModal()" aria-label="Tutup">&times;</button>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+                <span id="projectModalBadge" class="project-badge" style="display: none;">★ PROYEK UTAMA</span>
+                <span id="projectModalNumber" class="project-number">PROYEK / 01</span>
+            </div>
+            <h3 id="projectModalTitle" style="font-size: 24px; margin-bottom: 14px; color: var(--text);">Judul Proyek</h3>
+            <p id="projectModalDesc" style="color: var(--muted); font-size: 14px; line-height: 1.9; margin-bottom: 20px;"></p>
+            <div id="projectModalTech" class="project-tech" style="padding-top: 14px; border-top: 1px solid rgba(93, 177, 255, .22);"></div>
+        </div>
+    </div>
+
+    <script>
+        function openProjectModal(card) {
+            const isFeatured = card.dataset.featured === 'true';
+            document.getElementById('projectModalBadge').style.display = isFeatured ? 'inline-block' : 'none';
+            document.getElementById('projectModalNumber').textContent = 'PROYEK / ' + card.dataset.id;
+            document.getElementById('projectModalTitle').textContent = card.dataset.title;
+            document.getElementById('projectModalDesc').textContent = card.dataset.desc;
+            document.getElementById('projectModalTech').textContent = '✦ Teknologi: ' + card.dataset.tech;
+            document.getElementById('projectModal').classList.add('open');
+        }
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('open');
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+    </script>
+</section>
+
+
+<div th:replace="~{fragments/prestasi :: prestasiSection}"></div>
+
+
+<div th:replace="~{fragments/organisasi :: organisasiSection}"></div>
+
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 07 — MARI TERHUBUNG</span>
+        <h2>HUBUNGI <span class="gradient-text">SAYA</span></h2>
+        <p>Setiap ide hebat berawal dari sebuah percakapan.</p>
+    </div>
+
+    <div class="contact-card glass reveal">
+
+        <h3>Mari ciptakan sesuatu yang bermakna <span>✦</span></h3>
+
+        <form id="contactForm">
+
+            <input type="text" name="nama" placeholder="Nama Anda" required>
+
+            <input type="email" name="email" placeholder="Email Anda" required>
+
+            <textarea name="pesan" rows="5"
+                      placeholder="Tulis pesan Anda..." required></textarea>
+
+            <button type="submit" class="primary-button">
+                Kirim Pesan ↗
+            </button>
+
+        </form>
+
+        <p id="formStatus"></p>
+
+        <div class="contact-email">
+            EMAIL:
+            <a th:href="'mailto:' + ${profile.email}"
+               th:text="${profile.email}">email@anda.com</a>
+        </div>
+
+        <a th:href="${profile.github}" target="_blank" rel="noopener">
+            PROFIL GITHUB ↗
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+
+<footer>
+    <a href="#home" class="logo">MYA<span>✦</span></a>
+    <p>Mengubah rasa ingin tahu menjadi kreativitas dan ide menjadi inovasi.</p>
+    <small>© 2026 MYA APRILIA — HAK CIPTA DILINDUNGI</small>
+</footer>
+
+
+<script>
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+
+// Per-page navigation (tampilan per halaman, bukan scroll panjang)
+const allSections = document.querySelectorAll('main > .section');
+const navLinks = document.querySelectorAll('.navbar nav a');
+
+function showPage(sectionId, updateHash = true) {
+    const cleanId = (sectionId || '#home').replace('#', '');
+    let targetSection = document.getElementById(cleanId);
+    if (!targetSection) {
+        targetSection = document.getElementById('home');
+    }
+
+    allSections.forEach(sec => sec.classList.remove('active-page'));
+    targetSection.classList.add('active-page');
+
+    // Pastikan semua elemen .reveal di halaman aktif langsung tampil
+    targetSection.querySelectorAll('.reveal').forEach(el => {
+        el.classList.add('visible');
+    });
+
+    navLinks.forEach(link => {
+        link.classList.toggle('active-nav', link.getAttribute('href') === '#' + targetSection.id);
+    });
+
+    if (updateHash) {
+        history.pushState(null, '', '#' + targetSection.id);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.length > 1) {
+            e.preventDefault();
+            showPage(href, true);
+        }
+    });
+});
+
+window.addEventListener('hashchange', function() {
+    showPage(window.location.hash || '#home', false);
+});
+
+// Tampilkan halaman awal sesuai hash (default: #home)
+showPage(window.location.hash || '#home', false);
+
+
+// Skill filter
+const filterButtons = document.querySelectorAll('.filter-button');
+const skillCards = document.querySelectorAll('.skill-card');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+
+        const selectedFilter = this.dataset.filter;
+
+        filterButtons.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+
+        skillCards.forEach(card => {
+            const level = card.dataset.level;
+
+            if (selectedFilter === 'all' || level === selectedFilter) {
+                card.classList.remove('hidden-skill');
+            } else {
+                card.classList.add('hidden-skill');
+            }
+        });
+    });
+});
+
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById('formStatus');
+    const data = Object.fromEntries(new FormData(this).entries());
+
+    status.textContent = 'Mengirim pesan...';
+
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) throw new Error('Failed');
+
+        status.textContent = '✦ Pesan berhasil dikirim!';
+        this.reset();
+
+    } catch (error) {
+        status.textContent = 'Gagal mengirim pesan. Silakan coba lagi.';
+    }
+});
+
+</script>
+
+</body>
+</html>
